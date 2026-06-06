@@ -27,6 +27,7 @@ jobs:
   pr-ready:
     needs: lint
     runs-on: ubuntu-latest
+    if: ${{ always() }}
     steps:
       -
         uses: ./.
