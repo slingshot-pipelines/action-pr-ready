@@ -19,7 +19,7 @@ concurrency:
 jobs:
 
   lint:
-    uses: rx-refill-reminders/pipeline/.github/workflows/check-github-actions.yml@check-github-actions/v0
+    uses: slingshot-pipelines/workflows/.github/workflows/check-github-actions.yml@check-github-actions/v0
     with:
       COMPONENT: action
     secrets: inherit
@@ -29,9 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       -
-        uses: actions/checkout@v6
-      -
-        name: Validate readiness
         uses: ./.
         with:
           NEEDS: ${{ toJSON(needs) }}
